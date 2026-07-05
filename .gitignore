@@ -1,0 +1,41 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables (if we add any later, e.g. Flask secret key)
+.env
+
+# IDE settings
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Test artifacts
+.pytest_cache/
+*.egg-info/
+
+# ---------------------------------------------------------------------
+# IMPORTANT -- deliberately NOT ignored:
+#   models/student_performance_model.joblib
+# The trained model file MUST be committed to the repository. Render
+# (and most simple deployment platforms) only clones your Git repo --
+# it does not run the training pipeline. If this file is missing from
+# the repo, the deployed app will fail at startup with
+# ModelBundleNotFoundError (see app/utils/model_loader.py).
+# ---------------------------------------------------------------------
+

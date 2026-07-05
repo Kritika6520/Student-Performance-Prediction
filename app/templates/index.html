@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction</title>
+
+    <!-- Google Fonts: Fraunces (display/stamp), Inter (body), IBM Plex Mono (labels/data) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="page">
+
+        <!-- ============================================================ -->
+        <!-- HERO: page title -- states the tool's single job plainly     -->
+        <!-- ============================================================ -->
+        <header class="hero">
+            <p class="hero__eyebrow">Student Performance Prediction</p>
+            <h1 class="hero__title">Read the ledger<br>before the report card.</h1>
+            <p class="hero__subtitle">
+                Enter a student's background and habits. The model predicts their
+                final grade (0&ndash;20) using patterns learned from prior students &mdash;
+                no interim exam scores required.
+            </p>
+        </header>
+
+        <div class="layout">
+
+            <!-- ======================================================== -->
+            <!-- FORM CARD: the ledger                                     -->
+            <!-- ======================================================== -->
+            <form id="prediction-form" class="ledger" novalidate>
+
+                <!-- Section 1: Student Profile -->
+                <fieldset class="ledger__section">
+                    <legend class="ledger__label">Student Profile</legend>
+                    <div class="field-grid">
+
+                        <div class="field">
+                            <label for="school">School</label>
+                            <select id="school" name="school" required>
+                                <option value="GP">Gabriel Pereira (GP)</option>
+                                <option value="MS">Mousinho da Silveira (MS)</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="sex">Sex</label>
+                            <select id="sex" name="sex" required>
+                                <option value="F">Female</option>
+                                <option value="M">Male</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="15" max="22" value="17" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="address">Home Address</label>
+                            <select id="address" name="address" required>
+                                <option value="U">Urban</option>
+                                <option value="R">Rural</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="famsize">Family Size</label>
+                            <select id="famsize" name="famsize" required>
+                                <option value="LE3">3 or fewer</option>
+                                <option value="GT3">More than 3</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Pstatus">Parents' Cohabitation</label>
+                            <select id="Pstatus" name="Pstatus" required>
+                                <option value="T">Living together</option>
+                                <option value="A">Living apart</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <!-- Section 2: Family Background -->
+                <fieldset class="ledger__section">
+                    <legend class="ledger__label">Family Background</legend>
+                    <div class="field-grid">
+
+                        <div class="field">
+                            <label for="Medu">Mother's Education</label>
+                            <select id="Medu" name="Medu" required>
+                                <option value="0">None</option>
+                                <option value="1">Primary school</option>
+                                <option value="2" selected>5th&ndash;9th grade</option>
+                                <option value="3">Secondary education</option>
+                                <option value="4">Higher education</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Fedu">Father's Education</label>
+                            <select id="Fedu" name="Fedu" required>
+                                <option value="0">None</option>
+                                <option value="1">Primary school</option>
+                                <option value="2" selected>5th&ndash;9th grade</option>
+                                <option value="3">Secondary education</option>
+                                <option value="4">Higher education</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Mjob">Mother's Job</label>
+                            <select id="Mjob" name="Mjob" required>
+                                <option value="teacher">Teacher</option>
+                                <option value="health">Health care</option>
+                                <option value="services">Civil services</option>
+                                <option value="at_home" selected>At home</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="Fjob">Father's Job</label>
+                            <select id="Fjob" name="Fjob" required>
+                                <option value="teacher">Teacher</option>
+                                <option value="health">Health care</option>
+                                <option value="services">Civil services</option>
+                                <option value="at_home">At home</option>
+                                <option value="other" selected>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="guardian">Guardian</label>
+                            <select id="guardian" name="guardian" required>
+                                <option value="mother" selected>Mother</option>
+                                <option value="father">Father</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="reason">Reason for School Choice</label>
+                            <select id="reason" name="reason" required>
+                                <option value="home">Close to home</option>
+                                <option value="reputation">School reputation</option>
+                                <option value="course" selected>Course preference</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <!-- Section 3: School Life -->
+                <fieldset class="ledger__section">
+                    <legend class="ledger__label">School Life</legend>
+                    <div class="field-grid">
+
+                        <div class="field">
+                            <label for="traveltime">Travel Time to School</label>
+                            <select id="traveltime" name="traveltime" required>
+                                <option value="1">Under 15 min</option>
+                                <option value="2" selected>15&ndash;30 min</option>
+                                <option value="3">30&ndash;60 min</option>
+                                <option value="4">Over 60 min</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="studytime">Weekly Study Time</label>
+                            <select id="studytime" name="studytime" required>
+                                <option value="1">Under 2 hours</option>
+                                <option value="2" selected>2&ndash;5 hours</option>
+                                <option value="3">5&ndash;10 hours</option>
+                                <option value="4">Over 10 hours</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="failures">Past Class Failures</label>
+                            <input type="number" id="failures" name="failures" min="0" max="3" value="0" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="absences">Absences (this year)</label>
+                            <input type="number" id="absences" name="absences" min="0" max="100" value="4" required>
+                        </div>
+
+                        <div class="field field--toggle">
+                            <label for="schoolsup">Extra School Support</label>
+                            <select id="schoolsup" name="schoolsup" required>
+                                <option value="no" selected>No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field field--toggle">
+                            <label for="famsup">Family Educational Support</label>
+                            <select id="famsup" name="famsup" required>
+                                <option value="no">No</option>
+                                <option value="yes" selected>Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field field--toggle">
+                            <label for="paid">Paid Extra Classes</label>
+                            <select id="paid" name="paid" required>
+                                <option value="no" selected>No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field field--toggle">
+                            <label for="activities">Extracurricular Activities</label>
+                            <select id="activities" name="activities" required>
+                                <option value="no">No</option>
+                                <option value="yes" selected>Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field field--toggle">
+                            <label for="nursery">Attended Nursery School</label>
+                            <select id="nursery" name="nursery" required>
+                                <option value="no">No</option>
+                                <option value="yes" selected>Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field field--toggle">
+                            <label for="higher">Wants Higher Education</label>
+                            <select id="higher" name="higher" required>
+                                <option value="no">No</option>
+                                <option value="yes" selected>Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field field--toggle">
+                            <label for="internet">Internet Access at Home</label>
+                            <select id="internet" name="internet" required>
+                                <option value="no">No</option>
+                                <option value="yes" selected>Yes</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <!-- Section 4: Habits & Wellbeing -->
+                <fieldset class="ledger__section">
+                    <legend class="ledger__label">Habits &amp; Wellbeing</legend>
+                    <div class="field-grid">
+
+                        <div class="field field--toggle">
+                            <label for="romantic">In a Relationship</label>
+                            <select id="romantic" name="romantic" required>
+                                <option value="no" selected>No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="famrel">Family Relationship Quality</label>
+                            <input type="range" id="famrel" name="famrel" min="1" max="5" value="4" required>
+                            <output for="famrel" id="famrel-out">4</output>
+                        </div>
+
+                        <div class="field">
+                            <label for="freetime">Free Time After School</label>
+                            <input type="range" id="freetime" name="freetime" min="1" max="5" value="3" required>
+                            <output for="freetime" id="freetime-out">3</output>
+                        </div>
+
+                        <div class="field">
+                            <label for="goout">Going Out With Friends</label>
+                            <input type="range" id="goout" name="goout" min="1" max="5" value="3" required>
+                            <output for="goout" id="goout-out">3</output>
+                        </div>
+
+                        <div class="field">
+                            <label for="Dalc">Weekday Alcohol Use</label>
+                            <input type="range" id="Dalc" name="Dalc" min="1" max="5" value="1" required>
+                            <output for="Dalc" id="Dalc-out">1</output>
+                        </div>
+
+                        <div class="field">
+                            <label for="Walc">Weekend Alcohol Use</label>
+                            <input type="range" id="Walc" name="Walc" min="1" max="5" value="1" required>
+                            <output for="Walc" id="Walc-out">1</output>
+                        </div>
+
+                        <div class="field">
+                            <label for="health">Current Health</label>
+                            <input type="range" id="health" name="health" min="1" max="5" value="4" required>
+                            <output for="health" id="health-out">4</output>
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <div class="ledger__footer">
+                    <div id="form-errors" class="form-errors" role="alert" hidden></div>
+                    <button type="submit" id="predict-btn" class="predict-btn">
+                        <span class="predict-btn__label">Predict Final Grade</span>
+                        <span class="predict-btn__spinner" hidden aria-hidden="true"></span>
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- ======================================================== -->
+            <!-- RESULT: the stamp -- appears once a prediction returns   -->
+            <!-- ======================================================== -->
+            <aside class="result" id="result-panel" aria-live="polite">
+                <div class="result__placeholder" id="result-placeholder">
+                    <p>Fill in the ledger and press <strong>Predict Final Grade</strong>.</p>
+                    <p class="result__placeholder-sub">The stamp appears here.</p>
+                </div>
+
+                <div class="stamp" id="stamp" hidden>
+                    <div class="stamp__ring">
+                        <span class="stamp__grade" id="stamp-grade">0.0</span>
+                        <span class="stamp__scale">/ 20</span>
+                    </div>
+                    <p class="stamp__verdict" id="stamp-verdict">PENDING</p>
+                    <p class="stamp__model" id="stamp-model"></p>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

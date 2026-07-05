@@ -1,0 +1,337 @@
+/* ============================================================
+   DESIGN TOKENS
+   Every color, font, and spacing value the page uses is defined
+   once here as a CSS variable. Changing the palette later means
+   editing these lines only -- nothing else in this file.
+   ============================================================ */
+:root {
+    --ink-navy: #1B2A41;
+    --ink-navy-deep: #142033;
+    --ledger-cream: #F1EAD6;
+    --ledger-cream-dim: #E4DCC4;
+    --brass-gold: #C9A24B;
+    --brass-gold-bright: #DDBB66;
+    --graphite: #5A6B7D;
+    --graphite-light: #8A97A6;
+    --grade-red: #B8463A;
+    --chalk-green: #4F7A5B;
+
+    --font-display: "Fraunces", serif;
+    --font-body: "Inter", -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+
+    --radius-card: 18px;
+    --radius-field: 8px;
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--ink-navy);
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(201, 162, 75, 0.10), transparent 45%),
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 38px,
+            rgba(241, 234, 214, 0.035) 39px
+        );
+    color: var(--ledger-cream);
+    font-family: var(--font-body);
+    line-height: 1.5;
+}
+
+.page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+    max-width: 640px;
+    margin-bottom: 48px;
+}
+
+.hero__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass-gold-bright);
+    margin: 0 0 14px;
+}
+
+.hero__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    line-height: 1.12;
+    margin: 0 0 16px;
+    color: var(--ledger-cream);
+}
+
+.hero__subtitle {
+    font-size: 1rem;
+    color: var(--graphite-light);
+    margin: 0;
+    max-width: 520px;
+}
+
+/* ============================================================
+   LAYOUT: form + result side by side, stacking on mobile
+   ============================================================ */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 28px;
+    align-items: start;
+}
+
+@media (max-width: 880px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   THE LEDGER (form card)
+   ============================================================ */
+.ledger {
+    background: var(--ledger-cream);
+    color: var(--ink-navy);
+    border-radius: var(--radius-card);
+    padding: 36px 36px 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.ledger__section {
+    border: none;
+    padding: 0;
+    margin: 0 0 30px;
+}
+
+.ledger__section + .ledger__section {
+    border-top: 1px solid rgba(27, 42, 65, 0.14);
+    padding-top: 26px;
+}
+
+.ledger__label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--graphite);
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+@media (max-width: 560px) {
+    .field-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-navy);
+}
+
+.field select,
+.field input[type="number"] {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    padding: 9px 10px;
+    border: 1px solid rgba(27, 42, 65, 0.25);
+    border-radius: var(--radius-field);
+    background: #FBF8EF;
+    color: var(--ink-navy);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field select:focus,
+.field input:focus {
+    border-color: var(--brass-gold);
+    box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.25);
+}
+
+.field input[type="range"] {
+    accent-color: var(--brass-gold);
+    margin-top: 4px;
+}
+
+.field output {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--graphite);
+    align-self: flex-start;
+}
+
+/* ============================================================
+   FOOTER: errors + submit button
+   ============================================================ */
+.ledger__footer {
+    margin-top: 8px;
+}
+
+.form-errors {
+    background: rgba(184, 70, 58, 0.1);
+    border: 1px solid rgba(184, 70, 58, 0.35);
+    color: var(--grade-red);
+    border-radius: var(--radius-field);
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+}
+
+.form-errors ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.predict-btn {
+    width: 100%;
+    background: var(--ink-navy);
+    color: var(--ledger-cream);
+    border: none;
+    border-radius: var(--radius-field);
+    padding: 15px 20px;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.predict-btn:hover { background: var(--ink-navy-deep); }
+.predict-btn:active { transform: scale(0.99); }
+.predict-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+.predict-btn__spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(241, 234, 214, 0.35);
+    border-top-color: var(--ledger-cream);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   RESULT PANEL + STAMP (signature element)
+   ============================================================ */
+.result {
+    background: rgba(241, 234, 214, 0.05);
+    border: 1px dashed rgba(241, 234, 214, 0.25);
+    border-radius: var(--radius-card);
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    position: sticky;
+    top: 56px;
+}
+
+.result__placeholder {
+    text-align: center;
+    color: var(--graphite-light);
+    font-size: 0.9rem;
+}
+
+.result__placeholder-sub {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    opacity: 0.7;
+}
+
+.stamp {
+    text-align: center;
+    animation: stamp-thunk 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes stamp-thunk {
+    0%   { opacity: 0; transform: scale(1.5) rotate(-14deg); }
+    60%  { opacity: 1; transform: scale(0.94) rotate(-7deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
+.stamp__ring {
+    width: 168px;
+    height: 168px;
+    border: 3px double var(--stamp-color, var(--brass-gold));
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    color: var(--stamp-color, var(--brass-gold));
+    transform: rotate(-6deg);
+}
+
+.stamp__grade {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.stamp__scale {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.stamp__verdict {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: var(--stamp-color, var(--brass-gold));
+    transform: rotate(-6deg);
+    margin: 0 0 4px;
+}
+
+.stamp__model {
+    font-size: 0.72rem;
+    color: var(--graphite-light);
+    margin: 0;
+}

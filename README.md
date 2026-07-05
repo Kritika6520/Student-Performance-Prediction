@@ -10,12 +10,6 @@ Flask API → responsive frontend → deployment.
 
 ---
 
-## Live Demo
-
-_[Add your deployed Render URL here once live, e.g. `https://student-performance-prediction.onrender.com`]_
-
----
-
 ## Why This Project Is Interesting (Not Just "Another Grade Predictor")
 
 Most tutorials using this dataset include `G1` and `G2` (first- and
